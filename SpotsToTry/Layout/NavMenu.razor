@@ -1,0 +1,58 @@
+﻿@inject SpotsToTry.Services.CategoryService CategoryStore
+
+<MudPaper Width="250px" Class="py-3-place-sidebar" Elevation="0">
+    <MudNavMenu Dense="true">
+        <MudText Typo="Typo.h6" Class="px-4"> My Application </MudText>
+        <MudDivider Class="my-3" />
+
+        @* My Places Section *@
+        <MudText Typo="Typo.overline" Class="px-4 mb-2 mud-text-secondary"> My Places </MudText>
+
+        <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Place"> All Places </MudNavLink>
+
+        <MudNavLink Href="/places/to-visit" Icon="@Icons.Material.Filled.Schedule"> To Visit </MudNavLink>
+
+        <MudNavLink Href="/places/visited" Icon="@Icons.Material.Filled.Check"> Visited </MudNavLink>
+
+        <MudNavLink Href="/pinned" Icon="@Icons.Material.Filled.PushPin"> Pinned </MudNavLink>
+
+        <MudDivider Class="mx-4 my-4" />
+
+        @* Categories Section *@
+        <MudText Typo="Typo.overline" Class="px-4 mb-2 mud-text-secondary"> Categories </MudText>
+        @foreach(var category in CategoryStore.Categories)
+        {
+            <MudNavLink Href="@($"./?category={Uri.EscapeDataString(category)}")">
+                @category
+            </MudNavLink>
+        }
+
+        @* <MudNavLink Href="/places/restaurants" Icon="@Icons.Material.Filled.Restaurant"> Restaurants </MudNavLink>
+
+        <MudNavLink Href="/places/bars" Icon="@Icons.Material.Filled.LocalBar"> Bars </MudNavLink>
+
+        <MudNavLink Href="/places/arcades" Icon="@Icons.Material.Filled.SportsEsports"> Arcades </MudNavLink>
+
+        <MudNavLink Href="/places/coffee-shops" Icon="@Icons.Material.Filled.LocalCafe"> Coffee Shops </MudNavLink>
+
+        <MudNavLink Href="/places/activities" Icon="@Icons.Material.Filled.ConfirmationNumber"> Activities </MudNavLink>
+
+        <MudNavLink Href="/places/outdoors" Icon="@Icons.Material.Filled.Park"> Outdoors </MudNavLink> *@
+
+        @* Add Category *@
+        <MudNavLink Icon="@Icons.Material.Filled.Add" Class="mt-4" OnClick="AddACategoryDialog"> Add Category </MudNavLink> @* i could add OnClick=@addcategory  where add cat is c# code *@
+
+    </MudNavMenu>
+</MudPaper>
+
+<MudDialog @bind-Visible="_addACategoryOpen">
+    <TitleContent> Add Category </TitleContent>
+    <DialogContent>
+        <MudTextField T="string" Label="Category name" @bind-Value="_draftCategory" Immediate="true" onerror="@(_categoryError is not null)" ErrorText="@_categoryError"/>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="CloseAddCategoryDialog">Cancel</MudButton>
+        <MudButton OnClick="SaveCategory">Save</MudButton>
+    </DialogActions>
+</MudDialog>

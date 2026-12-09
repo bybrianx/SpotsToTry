@@ -1,0 +1,284 @@
+﻿@page "/"
+@inject SpotsToTry.Services.CategoryService CategoryStore
+
+<PageTitle>Spots to Try</PageTitle>
+
+<PageTitle>Home</PageTitle>
+
+<MudText Typo="Typo.h4">
+    My Places
+</MudText>
+
+
+<div class="location-menu-select">
+    <MudStack>
+        hello23
+        <MudPaper Width="100%" class="location-menu-select2">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                <MudSelect T="string" Width="75%" Label="Location" @bind-Value="_selectedLocation" @bind-Value:after="FilterLocations">
+                    <MudSelectItem Value="@("All Locations")">All Locations</MudSelectItem>
+                    <MudSelectItem Value="@("Denver Metro")">Denver Metro</MudSelectItem>
+                    <MudSelectItem Value="@("Colorado Springs")">Colorado Springs</MudSelectItem>
+                </MudSelect>
+
+                <MudButton class="upload-button" OnClick="@(() => AddASpotDialog())">
+                    Add A New Spot
+                </MudButton>
+            </MudStack>
+        </MudPaper>
+
+        <MudPaper Width="=100%" Class="all-the-places">
+            <MudList T="String" Clickable="true">
+                @foreach (var spot in VisibleSpots)
+                {
+                    <MudListItem T="String" OnClick="@(() => OpenSpotDetails(spot))">
+                        <div class="d-flex align-center justify-space-between">
+
+                            <!-- Left: Category Icon + 3-Line Text -->
+                            <div class="d-flex align-start gap-3">
+                                <MudIcon Icon="@Icons.Material.Filled.AccessAlarm" Class="mt-1" />
+                                <div>
+                                    <MudText Typo="Typo.subtitle1"><b>@spot.Name</b></MudText>
+                                    <MudText Typo="Typo.body2" Color="Color.Secondary">@spot.Location</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@spot.Category</MudText>
+                                </div>
+                            </div>
+
+                            <!-- Right: Chevron + Visited Status COULD POSSIBLY DELETE THIS-->
+                            <div class="d-flex flex-column align-end justify-space-between">
+                                <MudIcon Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" Color="Color.Secondary" />
+
+                                @if (spot.haveVisited == true)
+                                {
+                                    <MudText Typo="Typo.caption" Color="Color.Success" Class="mt-4">
+                                        ✓ Visited
+                                    </MudText>
+                                }
+                            </div>
+                        </div>
+                    </MudListItem>
+                    <MudDivider />
+                }
+            </MudList>
+
+            @* open up details of a place *@
+            <MudDialog @bind-Visible="_spotDetailsOpen" Options="_topCenter" Style="width: 410px; max-width: calc(100vw - 32px);">
+            <TitleContent>
+                <MudText Typo="Typo.h6">@_selectedSpot?.Name</MudText>
+            </TitleContent>
+
+            <DialogContent>
+                @if (_selectedSpot is { } spot)
+                {
+                    var draft = _editDraft;
+
+                    <MudGrid Spacing="2">
+                        @if (draft is not null)
+                        {
+                            <MudItem xs="20">
+                                <MudTextField Label="Spot name" @bind-Value="draft.Name" />
+                            </MudItem>
+                        }
+
+                        <MudItem xs="12" sm="6">
+                            @if (draft is not null)
+                            {
+                                <MudSelect T="string" Label="Category" @bind-Value="draft.Category">
+                                    @foreach (var category in CategoryStore.Categories)
+                                    {
+                                        <MudSelectItem Value="@category">@category</MudSelectItem>
+                                    }
+                                </MudSelect>
+                            }
+                            else
+                            {
+                                <MudText Typo="Typo.caption">Category</MudText>
+                                <MudText>@(spot.Category ?? "—")</MudText>
+                            }
+                        </MudItem>
+
+                        <MudItem xs="12" sm="6">
+                            @if (draft is not null)
+                            {
+                                <MudSelect T="string" Label="Location" @bind-Value="draft.Location">
+                                    @foreach (var location in Locations)
+                                    {
+                                        <MudSelectItem Value="@location">@location</MudSelectItem>
+                                    }
+                                </MudSelect>
+                            }
+                            else
+                            {
+                                <MudText Typo="Typo.caption">Location</MudText>
+                                <MudText>@(spot.Location ?? "—")</MudText>
+                            }
+                        </MudItem>
+
+                        <MudItem xs="12" sm="6">
+                            @if (draft is not null)
+                            {
+                                <MudTextField Label="Address" @bind-Value="draft.Address" />
+                            }
+                            else
+                            {
+                                <MudText Typo="Typo.caption">Address</MudText>
+                                <MudText>@(spot.Address ?? "—")</MudText>
+                            }
+                        </MudItem>
+
+                        <MudItem xs="6">
+                        <MudText Typo="Typo.caption">Rating</MudText>
+
+                        @if (draft is not null)
+                        {
+                            <MudRating SelectedValue="@(draft.Rating ?? 0)"
+                                       SelectedValueChanged="@((int value) => { draft.Rating = value == 0 ? null : value; })"
+                                       Size="Size.Small" />
+                        }
+                        else
+                        {
+                            <MudRating SelectedValue="@(spot.Rating ?? 0)"
+                                       ReadOnly="true"
+                                       Size="Size.Small" />
+                        }
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            @if (draft is not null)
+                            {
+                                <MudTextField Label="Notes" @bind-Value="draft.Notes" Lines="3" />
+                            }
+                            else if (!string.IsNullOrWhiteSpace(spot.Notes))
+                            {
+                                <MudText Typo="Typo.caption">Notes</MudText>
+                                <MudText>@spot.Notes</MudText>
+                            }
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            @if (draft is not null)
+                            {
+                                <MudCheckBox T="bool?" Label="Already visited"
+                                             @bind-Value="draft.haveVisited" />
+                            }
+                    
+                        </MudItem>
+
+                        @if (_editError is not null)
+                        {
+                            <MudItem xs="12">
+                                <MudText Color="Color.Error">@_editError</MudText>
+                            </MudItem>
+                        }
+                    </MudGrid>
+                }
+            </DialogContent>
+
+            <DialogActions>
+                @if (_editDraft is not null)
+                {
+                    <MudButton OnClick="CancelEditingSpot">Cancel</MudButton>
+                    <MudButton OnClick="SaveSpotEdits" Color="Color.Primary">Save</MudButton>
+                }
+                else
+                {
+                    <MudButton OnClick="StartEditingSpot" Color="Color.Primary">Edit</MudButton>
+                    <MudButton OnClick="CloseSpotDetails" Color="Color.Error">Close</MudButton>
+                }
+            </DialogActions>
+        </MudDialog>
+            @* <MudDialog @bind-Visible="_spotDetailsOpen" Options="_topCenter" Style="min-height: 420px;">
+                <TitleContent>
+                    <div Class="spot-details-content-title">
+                        <MudText Typo="Typo.h6">@_selectedSpot.Name</MudText>
+                    </div>
+                </TitleContent>
+
+                <DialogContent>
+                    <MudGrid Spacing="2">
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.caption">Category</MudText>
+                            <MudText Typo="Typo.body1">@(_selectedSpot.Category ?? "—")</MudText>
+                        </MudItem>
+
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">Rating</MudText>
+                            <MudRating SelectedValue="@(_selectedSpot.Rating ?? 0)" ReadOnly="true" Size="Size.Small" />
+                        </MudItem>
+
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">Location</MudText>
+                            <MudText Typo="Typo.body1">@(_selectedSpot.Location ?? "—")</MudText>
+                        </MudItem>
+
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">Address</MudText>
+                            <MudText Typo="Typo.body1"> <MudLink Href="https://google.com"> Deez Nutz </MudLink> </MudText>
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudPaper Outlined="true" Class="pa-3 mt-1">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Notes</MudText>
+                                <MudText Typo="Typo.body2">@_selectedSpot.Notes</MudText>
+                            </MudPaper>
+                        </MudItem>
+
+                    </MudGrid>
+                </DialogContent>
+
+                <DialogActions>
+                    <MudButton OnClick="StartEditingSpot"> Edit </MudButton>
+                    <MudButton OnClick="CloseSpotDetails">Close</MudButton>
+                </DialogActions>
+            </MudDialog> *@
+
+            @* adding a new place *@
+            <MudDialog @bind-Visible="_addASpotIsOpen">
+                <TitleContent>
+                    Add a new spot
+                </TitleContent>
+
+
+                <DialogContent>
+                    @* <MudTextField Label="Name" @bind-Value="_draftSpot.Name"/>
+                    <MudTextField Label="Location" @bind-Value="_draftSpot.Location"/> *@
+                    <MudStack>
+                        <MudTextField Label="Spot name" @bind-Value="_draftSpot.Name" Variant="Variant.Outlined" />
+                        <MudSelect T="string" Label="Location" @bind-Value="_draftSpot.Location" Variant="Variant.Outlined">
+                            @foreach(var location in Locations)
+                            {
+                                <MudSelectItem Value="@location"/>
+                                
+                            }
+                        </MudSelect>
+
+                        <MudSelect T="string" Label="Category" @bind-Value="_draftSpot.Category" Variant="Variant.Outlined">
+                            @* @foreach(var category in Categories)
+                            {
+                                <MudSelectItem Value="@category" />
+                            } *@
+                            @foreach(var category in CategoryStore.Categories)
+                            {
+                                <MudSelectItem Value="@category">@category</MudSelectItem>
+                            }
+                        </MudSelect>
+
+                        <MudTextField Label="Address" @bind-Value="_draftSpot.Address" Variant="Variant.Outlined" />
+
+                        <MudTextField Label="Notes" @bind-Value="_draftSpot.Notes" Variant="Variant.Outlined" Lines="3" />
+
+                        <MudCheckBox T="bool?" @bind-Value="_draftSpot.haveVisited" Label="Already visited"/>
+                    </MudStack>
+                    
+                </DialogContent>
+
+                <DialogActions>
+                    <MudButton OnClick="@(() => AddASpot(_draftSpot))">Save</MudButton>
+                    <MudButton OnClick="CloseAddASpotDialog"> Close </MudButton>
+                </DialogActions>
+            </MudDialog>
+
+        </MudPaper>
+    </MudStack>
+
+</div>
