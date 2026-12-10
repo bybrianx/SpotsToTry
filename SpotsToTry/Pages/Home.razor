@@ -15,7 +15,7 @@
 
 @if (_accessToken is null)
 {
-    <MudTextField T="string" Label="Email" @bind-Value="_email" />
+    <MudTextField T="string" Label="Email" @bind-Value="_email" InputType="InputType.Text" autocorrect="on"/>
     <MudTextField T="string" Label="Password" @bind-Value="_password" InputType="InputType.Password" />
     <MudButton OnClick="SignInAsync" Disabled="_signingIn">Sign in</MudButton>
 }
