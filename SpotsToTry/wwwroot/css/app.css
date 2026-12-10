@@ -32,7 +32,7 @@ html, body {
 .mud-dialog.spot-details-dialog {
     width: 410px;
     max-width: calc(100vw - 32px);
-    margin-top: 180px;
+    margin-top: 75px;
     background-color: var(--app-border);
 }
 
