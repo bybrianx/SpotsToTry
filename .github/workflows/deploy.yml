@@ -1,0 +1,48 @@
+name: Deploy SpotsToTry
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v6
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set the Pages base path
+        run: sed -i 's|<base href="/" />|<base href="/SpotsToTry/" />|' SpotsToTry/wwwroot/index.html
+
+      - name: Publish the Blazor app
+        run: dotnet publish SpotsToTry/SpotsToTry.csproj -c Release -o publish
+
+      - name: Add a fallback for Blazor routes
+        run: cp publish/wwwroot/index.html publish/wwwroot/404.html
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: publish/wwwroot
+
+      - name: Deploy the site
+        id: deployment
+        uses: actions/deploy-pages@v4
