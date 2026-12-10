@@ -1,4 +1,6 @@
-﻿namespace SpotsToTry.Services
+﻿using MudBlazor;
+
+namespace SpotsToTry.Services
 {
     public class CategoryService
     {
@@ -21,6 +23,25 @@
 
             _categories.Add(name);
             return true;
+        }
+
+        public string GetIcon(string? category) 
+        {
+            switch (category?.ToLowerInvariant()) 
+            {
+                case "restaurants":
+                    return Icons.Material.Filled.RestaurantMenu;
+                case "bar":
+                    return Icons.Material.Filled.LocalBar;
+                case "outdoor activities":
+                    return Icons.Material.Filled.Hiking;
+                case "coffee shops":
+                    return Icons.Material.Filled.LocalCafe;
+                case "nightlife":
+                    return Icons.Material.Filled.Nightlife;
+                default:
+                    return Icons.Material.Filled.Place;
+            }
         }
 
 

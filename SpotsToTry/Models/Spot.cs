@@ -1,4 +1,6 @@
-﻿namespace SpotsToTry.Models
+﻿using System.Text.Json.Serialization;
+
+namespace SpotsToTry.Models
 {
     public class Spot
     {
@@ -22,6 +24,7 @@
             get; set;
         }
 
+        [JsonPropertyName("have_visited")]
         public bool? haveVisited 
         { 
             get; set;

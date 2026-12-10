@@ -1,5 +1,6 @@
 ﻿@inject SpotsToTry.Services.CategoryService CategoryStore
 
+<div class="place-sidebar">
 <MudPaper Width="250px" Class="py-3-place-sidebar" Elevation="0">
     <MudNavMenu Dense="true">
         <MudText Typo="Typo.h6" Class="px-4"> My Application </MudText>
@@ -22,28 +23,17 @@
         <MudText Typo="Typo.overline" Class="px-4 mb-2 mud-text-secondary"> Categories </MudText>
         @foreach(var category in CategoryStore.Categories)
         {
-            <MudNavLink Href="@($"./?category={Uri.EscapeDataString(category)}")">
+            <MudNavLink Href="@($"./?category={Uri.EscapeDataString(category)}")" Icon="@CategoryStore.GetIcon(category)">
                 @category
             </MudNavLink>
         }
-
-        @* <MudNavLink Href="/places/restaurants" Icon="@Icons.Material.Filled.Restaurant"> Restaurants </MudNavLink>
-
-        <MudNavLink Href="/places/bars" Icon="@Icons.Material.Filled.LocalBar"> Bars </MudNavLink>
-
-        <MudNavLink Href="/places/arcades" Icon="@Icons.Material.Filled.SportsEsports"> Arcades </MudNavLink>
-
-        <MudNavLink Href="/places/coffee-shops" Icon="@Icons.Material.Filled.LocalCafe"> Coffee Shops </MudNavLink>
-
-        <MudNavLink Href="/places/activities" Icon="@Icons.Material.Filled.ConfirmationNumber"> Activities </MudNavLink>
-
-        <MudNavLink Href="/places/outdoors" Icon="@Icons.Material.Filled.Park"> Outdoors </MudNavLink> *@
 
         @* Add Category *@
         <MudNavLink Icon="@Icons.Material.Filled.Add" Class="mt-4" OnClick="AddACategoryDialog"> Add Category </MudNavLink> @* i could add OnClick=@addcategory  where add cat is c# code *@
 
     </MudNavMenu>
 </MudPaper>
+</div>
 
 <MudDialog @bind-Visible="_addACategoryOpen">
     <TitleContent> Add Category </TitleContent>

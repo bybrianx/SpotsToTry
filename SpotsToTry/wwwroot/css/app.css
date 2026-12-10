@@ -1,5 +1,39 @@
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --app-background: #0F1117;
+    --app-surface: #191C24;
+    --app-accent: #818CF8;
+    --app-border: #2A2E38;
+    --app-text: #F1F5F9;
+    --app-text-muted: #94A3B8;
+    --app-visited: #4ADE80;
+    --mud-palette-background: var(--app-background);
+    --mud-palette-surface: var(--app-surface);
+    --mud-palette-appbar-background: var(--app-surface);
+    --mud-palette-appbar-text: var(--app-text);
+    --mud-palette-drawer-background: var(--app-surface);
+    --mud-palette-drawer-text: var(--app-text);
+    --mud-palette-drawer-icon: var(--app-text-muted);
+    --mud-palette-text-primary: var(--app-text);
+    --mud-palette-text-secondary: var(--app-text-muted);
+    --mud-palette-secondary: var(--app-text-muted);
+    --mud-palette-divider: var(--app-border);
+    --mud-palette-lines-default: var(--app-border);
+    --mud-palette-primary: var(--app-accent);
+    --mud-palette-primary-text: var(--app-background);
+    --mud-palette-primary-hover: color-mix(in srgb, var(--app-accent) 14%, transparent);
+    --mud-palette-primary-darken: color-mix(in srgb, var(--app-accent) 90%, var(--app-background));
+    --mud-palette-success: var(--app-visited);
+    color-scheme: dark;
+    background-color: var(--app-background);
+    color: var(--app-text);
+}
+
+.mud-dialog.spot-details-dialog {
+    width: 410px;
+    max-width: calc(100vw - 32px);
+    margin-top: 180px;
+    background-color: var(--app-border);
 }
 
 h1:focus {
@@ -7,7 +41,7 @@ h1:focus {
 }
 
 a, .btn-link {
-    color: #0071c1;
+    color: var(--app-accent);
 }
 
 .btn-primary {
@@ -85,7 +119,7 @@ a, .btn-link {
     }
 
         .loading-progress circle:last-child {
-            stroke: #1b6ec2;
+            stroke: var(--app-accent);
             stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
             transition: stroke-dasharray 0.05s ease-in-out;
         }

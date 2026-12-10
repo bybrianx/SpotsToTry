@@ -1,5 +1,44 @@
 /* CSS for Home component */
-.spot-details-content{
-    background-color: pink;
-    
+.location-menu-select {
+    margin-top: 1rem;
+}
+
+    .location-menu-select ::deep .spot-filters,
+    .location-menu-select ::deep .all-the-places {
+        border: 1px solid var(--app-border);
+        /*border-radius: 12px;*/
+    }
+
+    /*.location-menu-select ::deep .spot-filters {
+        padding: 0.75rem 1rem;
+    }
+
+    .location-menu-select ::deep .all-the-places {
+        overflow: hidden;
+    }
+
+    .location-menu-select ::deep .mud-list-item {
+        padding: 0.875rem 1rem;
+    }*/
+
+.location-menu-select ::deep .mud-list-item:hover {
+    background-color: var(--mud-palette-primary-hover);
+}
+
+.spots-scroll {
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-color: var(--app-text-muted) var(--app-surface);
+}
+
+.spots-scroll:focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: -2px;
+}
+
+.mud-dialog.spot-details-dialog{
+    width: 410px;
+    max-width: calc(100vw - 32px);
+    margin-top: 200px;
+    background-color: pink;/*var(--app-border);*/
 }

@@ -15,4 +15,9 @@ builder.Services.AddMudServices();
 
 builder.Services.AddScoped<CategoryService>();
 
+builder.Services.AddScoped(sp => new SpotService(
+    sp.GetRequiredService<HttpClient>(),
+    builder.Configuration["Supabase:Url"]!.TrimEnd('/'),
+    builder.Configuration["Supabase:PublishableKey"]!));
+
 await builder.Build().RunAsync();

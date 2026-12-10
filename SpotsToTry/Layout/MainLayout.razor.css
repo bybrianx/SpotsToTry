@@ -1,3 +1,11 @@
+.main-conatiner-layout ::deep .mud-appbar {
+    border-bottom: 1px solid var(--app-border);
+}
+
+.main-conatiner-layout ::deep .mud-drawer {
+    border-inline-end: 1px solid var(--app-border);
+}
+
 .page {
     position: relative;
     display: flex;

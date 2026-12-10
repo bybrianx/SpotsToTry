@@ -1,3 +1,27 @@
+.place-sidebar {
+    padding: 1rem 0.75rem;
+    background-color: var(--app-surface);
+}
+
+.place-sidebar ::deep .mud-nav-link {
+    border-radius: 8px;
+    color: var(--app-text-muted);
+}
+
+.place-sidebar ::deep .mud-nav-link:hover {
+    background-color: var(--app-border);
+    color: var(--app-text);
+}
+
+.place-sidebar ::deep .mud-navmenu .mud-nav-link.active:not(.mud-nav-link-disabled) {
+    background-color: var(--mud-palette-primary-hover);
+    color: var(--app-accent);
+}
+
+.place-sidebar ::deep .mud-nav-link.active .mud-nav-link-icon {
+    color: var(--app-accent);
+}
+
 .navbar-toggler {
     background-color: rgba(255, 255, 255, 0.1);
 }
