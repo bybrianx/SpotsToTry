@@ -10,7 +10,7 @@ namespace SpotsToTry.Pages
     {
 
         // --------- sign in stuff
-        private List<Spot> ExampleSpots = [];
+        private List<Spot> ListOfSpots = [];
         private const string TokenKey = "spots-to-try-access-token";
         private string? _accessToken;
         private string _email = "";
@@ -57,7 +57,7 @@ namespace SpotsToTry.Pages
                 var spots = await SpotStore.GetSpotsAsync(token);
                 if (_accessToken == token)
                 {
-                    ExampleSpots = spots;
+                    ListOfSpots = spots;
                     FilterLocations();
                 }
             }
@@ -80,7 +80,7 @@ namespace SpotsToTry.Pages
         private async Task SignOutAsync()
         {
             _accessToken = null;
-            ExampleSpots.Clear();
+            ListOfSpots.Clear();
             FilterLocations();
             CloseAddASpotDialog();
             CloseSpotDetails();
@@ -88,9 +88,6 @@ namespace SpotsToTry.Pages
             await JS.InvokeVoidAsync("sessionStorage.removeItem", TokenKey);
         }
 
-        // so I can be able to filter through any location i have
-        //public string[] Locations => ExampleSpots.Select(x => x.Location).Distinct().ToArray();
-        //public string[] Categories => ExampleSpots.Select(x => x.Category).Distinct().ToArray();
         private static readonly string[] Locations = ["Denver Metro", "Colorado Springs"];
         private static readonly string[] Categories = ["Restaurants", "Bar", "Outdoor Activities", "Coffee Shops", "Nightlife"];
 
@@ -99,22 +96,16 @@ namespace SpotsToTry.Pages
 
         // starts off with all locations to begin with
         private string _selectedLocation = "All Locations";
+
         // uses this to get the spots in that specific location
         private List<Spot> VisibleSpots { get; set; }
 
         public void FilterLocations() 
         {
-            //if(_selectedLocation == "All Locations") 
-            //{
-            //    VisibleSpots = ExampleSpots.ToList();
-            //    return;
-            //}
-            //VisibleSpots = ExampleSpots.Where(x => x.Location == _selectedLocation).ToList();
-
             // new list
             List<Spot> filteredlist = new List<Spot>();
 
-            foreach(Spot spot in ExampleSpots) 
+            foreach(Spot spot in ListOfSpots) 
             {
                 //check if location matches
                 bool isLocationGood = false;
@@ -194,7 +185,7 @@ namespace SpotsToTry.Pages
                 var saved = await SpotStore.AddSpotAsync(newSpot, token);
                 if (_accessToken == token)
                 {
-                    ExampleSpots.Add(saved);
+                    ListOfSpots.Add(saved);
                     FilterLocations();
                     CloseAddASpotDialog();
                 }
@@ -263,9 +254,9 @@ namespace SpotsToTry.Pages
                 var saved = await SpotStore.UpdateSpotAsync(_selectedSpot.Id, _editDraft, token);
                 if (_accessToken == token)
                 {
-                    var index = ExampleSpots.FindIndex(spot => spot.Id == saved.Id);
+                    var index = ListOfSpots.FindIndex(spot => spot.Id == saved.Id);
                     if (index >= 0)
-                        ExampleSpots[index] = saved;
+                        ListOfSpots[index] = saved;
 
                     _selectedSpot = saved;
                     FilterLocations();
@@ -311,7 +302,7 @@ namespace SpotsToTry.Pages
 
                 if (_accessToken == token)
                 {
-                    ExampleSpots.RemoveAll(item => item.Id == spot.Id);
+                    ListOfSpots.RemoveAll(item => item.Id == spot.Id);
                     FilterLocations();
                     CancelEditingSpot();
                     CloseSpotDetails();

@@ -18,7 +18,6 @@ namespace SpotsToTry.Models
         {
             get; set;
         }
-        //public List<string>? Category { get; set; } = ["hello", "Testing"];
         public string Location 
         { 
             get; set;

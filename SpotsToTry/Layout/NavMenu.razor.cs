@@ -31,37 +31,5 @@ namespace SpotsToTry.Layout
         }
 
 
-        //private bool _addASpotIsOpen;
-        //private Spot _draftSpot = new();
-        //public void AddASpotDialog()
-        //{
-        //    _draftSpot = new Spot();
-        //    _addASpotIsOpen = true;
-        //}
-        //private void CloseAddASpotDialog()
-        //{
-        //    _addASpotIsOpen = false;
-        //}
-
-        //public void AddASpot(Spot newSpot)
-        //{
-        //    Spot spot = new Spot
-        //    {
-        //        Id = ExampleSpots.Select(spot => spot.Id).DefaultIfEmpty().Max() + 1,
-        //        Name = newSpot.Name,
-        //        Location = newSpot.Location,
-        //        Category = newSpot.Category,
-        //        Address = newSpot.Address,
-        //        Notes = newSpot.Notes,
-        //        Rating = newSpot.Rating,
-        //        haveVisited = false
-        //    };
-
-        //    ExampleSpots.Add(spot);
-        //    FilterLocations();
-        //    CloseAddASpotDialog();
-        //}
-
-
     }
 }
