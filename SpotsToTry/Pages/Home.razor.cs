@@ -21,6 +21,7 @@ namespace SpotsToTry.Pages
 
         protected override async Task OnInitializedAsync()
         {
+            LocationStore.Changed += RefreshLocations;
             _accessToken = await JS.InvokeAsync<string?>("sessionStorage.getItem", TokenKey);
             if (_accessToken is not null)
                 await LoadSpotsAsync(_accessToken);
@@ -57,6 +58,7 @@ namespace SpotsToTry.Pages
             {
                 var spots = await SpotStore.GetSpotsAsync(token);
                 await CategoryStore.LoadCategoriesAsync(token);
+                await LocationStore.LoadLocationsAsync(token);
                 if (_accessToken == token)
                 {
                     ListOfSpots = spots;
@@ -84,6 +86,8 @@ namespace SpotsToTry.Pages
             _accessToken = null;
             ListOfSpots.Clear();
             CategoryStore.ResetCategories();
+            LocationStore.ResetLocations();
+            _selectedLocation = "All Locations";
             FilterLocations();
             CloseAddASpotDialog();
             CloseSpotDetails();
@@ -91,7 +95,10 @@ namespace SpotsToTry.Pages
             await JS.InvokeVoidAsync("sessionStorage.removeItem", TokenKey);
         }
 
-        private static readonly string[] Locations = ["Denver Metro", "Colorado Springs"];
+        //private static readonly string[] Locations = ["Denver Metro", "Colorado Springs"];
+        private static readonly string[] DefaultLocations = ["Denver Metro", "Colorado Springs"];
+
+        private IEnumerable<string> Locations => DefaultLocations.Concat(LocationStore.Locations).Distinct(StringComparer.OrdinalIgnoreCase);
         private static readonly string[] Categories = ["Restaurants", "Bar", "Outdoor Activities", "Coffee Shops", "Nightlife"];
 
         [SupplyParameterFromQuery(Name ="category")]
@@ -101,7 +108,7 @@ namespace SpotsToTry.Pages
         private string _selectedLocation = "All Locations";
 
         // uses this to get the spots in that specific location
-        private List<Spot> VisibleSpots { get; set; }
+        private List<Spot> VisibleSpots { get; set; } = [];
 
         public void FilterLocations() 
         {
@@ -322,9 +329,54 @@ namespace SpotsToTry.Pages
             }
         }
 
+        //----------------------------- this is for adding a location
+        private bool _addALocationOpen;
+        private string? _draftLocation = string.Empty;
+        private string? _locationError;
+
+        public void AddALocationDialog()
+        {
+            _draftLocation = string.Empty;
+            _locationError = null;
+            _addALocationOpen = true;
+        }
+
+        private async Task SaveALocation()
+        {
+            try
+            {
+                if (!await LocationStore.TryAddLocationAsync(_draftLocation))
+                {
+                    _locationError = "Sign in and enter a unique location name.";
+                    return;
+                }
+                CloseAddLocationDialog();
+            }
+            catch (HttpRequestException)
+            {
+                _locationError = "Could not save the location";
+            }
+        }
+
+        private void CloseAddLocationDialog()
+        {
+            _addALocationOpen = false;
+        }
+        //=-------- end of adding location
+
         protected override void OnParametersSet()
         {
             FilterLocations();
+        }
+
+        private void RefreshLocations()
+        {
+            _ = InvokeAsync(StateHasChanged);
+        }
+
+        public void Dispose()
+        {
+            LocationStore.Changed -= RefreshLocations;
         }
 
     }

@@ -9,6 +9,39 @@ namespace SpotsToTry.Layout
         private string? _draftCategory = string.Empty;
         private string? _categoryError;
 
+        //private bool _addALocationOpen;
+        //private string? _draftLocation = string.Empty;
+        //private string? _locationError;
+
+        //public void AddALocationDialog()
+        //{
+        //    _draftLocation = string.Empty;
+        //    _locationError = null;
+        //    _addALocationOpen = true;
+        //}
+
+        //private async Task SaveALocation()
+        //{
+        //    try
+        //    {
+        //        if (!await LocationStore.TryAddLocationAsync(_draftLocation))
+        //        {
+        //            _locationError = "Sign in and enter a unique location name.";
+        //            return;
+        //        }
+        //        CloseAddLocationDialog();
+        //    }
+        //    catch (HttpRequestException)
+        //    {
+        //        _locationError = "Could not save the location";
+        //    }
+        //}
+
+        //private void CloseAddLocationDialog()
+        //{
+        //    _addALocationOpen = false;
+        //}
+
         public void AddACategoryDialog() 
         {
             _draftCategory = string.Empty;

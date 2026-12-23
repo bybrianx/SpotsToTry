@@ -25,4 +25,9 @@ builder.Services.AddScoped(sp => new CategoryService(
     builder.Configuration["Supabase:Url"]!.TrimEnd('/'),
     builder.Configuration["Supabase:PublishableKey"]!));
 
+builder.Services.AddScoped(sp => new LocationService(
+    sp.GetRequiredService<HttpClient>(),
+    builder.Configuration["Supabase:Url"]!.TrimEnd('/'),
+    builder.Configuration["Supabase:PublishableKey"]!));
+
 await builder.Build().RunAsync();

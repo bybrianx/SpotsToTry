@@ -1,8 +1,10 @@
 ﻿@page "/"
 @inject SpotsToTry.Services.CategoryService CategoryStore
 @inject SpotsToTry.Services.SpotService SpotStore
+@inject SpotsToTry.Services.LocationService LocationStore
 @inject IJSRuntime JS
 @inject ISnackbar Snackbar
+@implements IDisposable
 
 <PageTitle>Spots to Try</PageTitle>
 
@@ -30,14 +32,17 @@ else
                 <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                     <MudSelect T="string" Width="75%" Label="Location" @bind-Value="_selectedLocation" @bind-Value:after="FilterLocations">
                         <MudSelectItem Value="@("All Locations")">All Locations</MudSelectItem>
-                        <MudSelectItem Value="@("Denver Metro")">Denver Metro</MudSelectItem>
-                        <MudSelectItem Value="@("Colorado Springs")">Colorado Springs</MudSelectItem>
+                        @foreach(var location in Locations)
+                        {
+                            <MudSelectItem Value="@location">@location</MudSelectItem>
+                        }
                     </MudSelect>
 
                     <MudButton class="upload-button" Variant="Variant.Filled" Color="Color.Primary" OnClick="@(() => AddASpotDialog())">
                         Add A New Spot
                     </MudButton>
                 </MudStack>
+                <MudButton StartIcon="@Icons.Material.Filled.Add" Color="Color.Primary" Size="Size.Small" Style="padding-left: 0; text-transform: none;" OnClick="AddALocationDialog">Add Location</MudButton>
             </MudPaper>
 
             @* this is the list of all the places *@
@@ -278,6 +283,24 @@ else
                     <DialogActions>
                         <MudButton OnClick="@(() => AddASpot(_draftSpot))" Disabled="_saving">Save</MudButton>
                         <MudButton OnClick="CloseAddASpotDialog"> Close </MudButton>
+                    </DialogActions>
+                </MudDialog>
+
+                <MudDialog @bind-Visible="_addALocationOpen">
+                    <TitleContent>Add Location</TitleContent>
+
+                    <DialogContent>
+                        <MudTextField T="string"
+                                      Label="Location name"
+                                      @bind-Value="_draftLocation"
+                                      Immediate="true"
+                                      Error="@(_locationError is not null)"
+                                      ErrorText="@_locationError" />
+                    </DialogContent>
+
+                    <DialogActions>
+                        <MudButton OnClick="CloseAddLocationDialog">Cancel</MudButton>
+                        <MudButton OnClick="SaveALocation">Save</MudButton>
                     </DialogActions>
                 </MudDialog>
 
