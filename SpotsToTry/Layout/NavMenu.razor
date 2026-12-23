@@ -1,4 +1,5 @@
 ﻿@inject SpotsToTry.Services.CategoryService CategoryStore
+@implements IDisposable
 
 <div class="place-sidebar">
 <MudPaper Width="250px" Class="py-3-place-sidebar" Elevation="0">
@@ -23,13 +24,13 @@
         <MudText Typo="Typo.overline" Class="px-4 mb-2 mud-text-secondary"> Categories </MudText>
         @foreach(var category in CategoryStore.Categories)
         {
-            <MudNavLink Href="@($"./?category={Uri.EscapeDataString(category)}")" Icon="@CategoryStore.GetIcon(category)">
+            <MudNavLink Href="@($"./?category={Uri.EscapeDataString(category)}")" Icon="@CategoryStore.GetIcon(category)" Match="NavLinkMatch.All">
                 @category
             </MudNavLink>
         }
 
         @* Add Category *@
-        <MudNavLink Icon="@Icons.Material.Filled.Add" Class="mt-4" OnClick="AddACategoryDialog"> Add Category </MudNavLink> @* i could add OnClick=@addcategory  where add cat is c# code *@
+        <MudNavLink Icon="@Icons.Material.Filled.Add" Class="mt-4" OnClick="AddACategoryDialog"> Add Category </MudNavLink>
 
     </MudNavMenu>
 </MudPaper>
@@ -38,7 +39,7 @@
 <MudDialog @bind-Visible="_addACategoryOpen">
     <TitleContent> Add Category </TitleContent>
     <DialogContent>
-        <MudTextField T="string" Label="Category name" @bind-Value="_draftCategory" Immediate="true" onerror="@(_categoryError is not null)" ErrorText="@_categoryError"/>
+        <MudTextField T="string" Label="Category name" @bind-Value="_draftCategory" Immediate="true" Error="@(_categoryError is not null)" ErrorText="@_categoryError"/>
     </DialogContent>
 
     <DialogActions>

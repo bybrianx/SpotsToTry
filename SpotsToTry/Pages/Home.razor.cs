@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using MudBlazor;
 using SpotsToTry.Models;
+using SpotsToTry.Services;
 
 namespace SpotsToTry.Pages
 {
@@ -55,6 +56,7 @@ namespace SpotsToTry.Pages
             try
             {
                 var spots = await SpotStore.GetSpotsAsync(token);
+                await CategoryStore.LoadCategoriesAsync(token);
                 if (_accessToken == token)
                 {
                     ListOfSpots = spots;
@@ -81,6 +83,7 @@ namespace SpotsToTry.Pages
         {
             _accessToken = null;
             ListOfSpots.Clear();
+            CategoryStore.ResetCategories();
             FilterLocations();
             CloseAddASpotDialog();
             CloseSpotDetails();
@@ -142,7 +145,7 @@ namespace SpotsToTry.Pages
         // ------------------------------------ Open up spot details
         private Spot? _selectedSpot;
         private bool _spotDetailsOpen;
-        private readonly DialogOptions _topCenter = new() { Position = DialogPosition.TopCenter, MaxWidth= MaxWidth.Large, FullWidth=true};
+        private readonly DialogOptions _topCenter = new() { Position = DialogPosition.Center, MaxWidth= MaxWidth.Large, FullWidth=true};
         public void OpenSpotDetails(Spot spot) 
         {
 
@@ -185,7 +188,7 @@ namespace SpotsToTry.Pages
                 var saved = await SpotStore.AddSpotAsync(newSpot, token);
                 if (_accessToken == token)
                 {
-                    ListOfSpots.Add(saved);
+                    ListOfSpots.Insert(0, saved);
                     FilterLocations();
                     CloseAddASpotDialog();
                 }

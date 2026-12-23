@@ -22,7 +22,7 @@
 
 else
 {
-    <MudButton OnClick="SignOutAsync">Sign Out</MudButton>
+    <MudButton Class="sign-out-button" OnClick="SignOutAsync">Sign Out</MudButton>
 
     <div class="location-menu-select">
         <MudStack>
@@ -143,7 +143,36 @@ else
                                     else
                                     {
                                         <MudText Typo="Typo.caption">Address</MudText>
-                                        <MudText>@(spot.Address ?? "—")</MudText>
+                                        @if (!string.IsNullOrWhiteSpace(spot.Address))
+                                        {
+                                            var address = Uri.EscapeDataString(spot.Address);
+
+                                            <MudMenu>
+
+                                                <ActivatorContent>
+                                                    <MudButton Color="Color.Primary"
+                                                               OnClick="@context.ToggleAsync"
+                                                               Style="padding: 0; text-align: left; text-transform: none;">
+                                                        @spot.Address
+                                                    </MudButton>
+                                                </ActivatorContent>
+
+                                                <ChildContent>
+                                                    <MudMenuItem Href="@($"https://www.google.com/maps/search/?api=1&query={address}")" Target="_blank">
+                                                        Google Maps
+                                                    </MudMenuItem>
+
+                                                    <MudMenuItem Href="@($"https://maps.apple.com/search?query={address}")" Target="_blank">
+                                                        Apple Maps
+                                                    </MudMenuItem>
+                                                </ChildContent>
+
+                                            </MudMenu>
+                                        }
+                                        else
+                                        {
+                                            <MudText>-</MudText>
+                                        }
                                     }
                                 </MudItem>
 

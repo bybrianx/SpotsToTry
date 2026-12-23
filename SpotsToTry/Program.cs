@@ -13,9 +13,14 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
 
 builder.Services.AddMudServices();
 
-builder.Services.AddScoped<CategoryService>();
+AppContext.SetSwitch("Microsoft.AspNetCore.Components.Routing.NavLink.EnableMatchAllForQueryStringAndFragment", true);
 
 builder.Services.AddScoped(sp => new SpotService(
+    sp.GetRequiredService<HttpClient>(),
+    builder.Configuration["Supabase:Url"]!.TrimEnd('/'),
+    builder.Configuration["Supabase:PublishableKey"]!));
+
+builder.Services.AddScoped(sp => new CategoryService(
     sp.GetRequiredService<HttpClient>(),
     builder.Configuration["Supabase:Url"]!.TrimEnd('/'),
     builder.Configuration["Supabase:PublishableKey"]!));

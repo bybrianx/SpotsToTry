@@ -22,7 +22,7 @@ public class SpotService(HttpClient http, string projectUrl, string publishableK
 
     public async Task<List<Spot>> GetSpotsAsync(string accessToken)
     {
-        using var request = CreateRequest(HttpMethod.Get, accessToken, "?order=id.asc");
+        using var request = CreateRequest(HttpMethod.Get, accessToken, "?order=id.desc");
         using var response = await http.SendAsync(request);
         response.EnsureSuccessStatusCode();
 

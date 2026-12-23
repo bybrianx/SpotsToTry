@@ -15,19 +15,42 @@ namespace SpotsToTry.Layout
             _categoryError = null;
             _addACategoryOpen = true;
         }
-        private void SaveCategory() 
+        private async Task SaveCategory()
         {
-            if (!CategoryStore.TryAddCategory(_draftCategory)) 
+            try
             {
-                _categoryError = "Enter a new category name that isn't already in the list";
-                return;
+                if (!await CategoryStore.TryAddCategoryAsync(_draftCategory))
+                {
+                    _categoryError = "Sign in and enter a unique category name.";
+                    return;
+                }
+
+                CloseAddCategoryDialog();
             }
-            CloseAddCategoryDialog();
+            catch (HttpRequestException)
+            {
+                _categoryError = "Could not save the category.";
+            }
         }
 
         private void CloseAddCategoryDialog() 
         {
             _addACategoryOpen = false;
+        }
+
+        protected override void OnInitialized()
+        {
+            CategoryStore.Changed += RefreshCategories;
+        }
+
+        private void RefreshCategories()
+        {
+            _ = InvokeAsync(StateHasChanged);
+        }
+
+        public void Dispose()
+        {
+            CategoryStore.Changed -= RefreshCategories;
         }
 
 

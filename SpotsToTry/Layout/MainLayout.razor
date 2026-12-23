@@ -10,7 +10,9 @@
     <MudAppBar Elevation="0">
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" OnClick="ToggleDrawer" />
 
-        <MudText Typo="Typo.h6"> Bucket List </MudText>
+        <MudLink Href="./" Typo="Typo.h6" Color="Color.Inherit" Underline="Underline.None">
+            Bucket List
+        </MudLink>
     </MudAppBar>
 
     <MudDrawer @bind-Open="_drawerOpen" Variant="DrawerVariant.Responsive" Elevation="0">

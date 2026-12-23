@@ -32,8 +32,14 @@ html, body {
 .mud-dialog.spot-details-dialog {
     width: 410px;
     max-width: calc(100vw - 32px);
-    margin-top: 75px;
+    max-height: calc(100dvh - 32px);
     background-color: var(--app-border);
+    overflow: hidden;
+}
+
+.spot-details-dialog .mud-dialog-content {
+    min-height: 0;
+    overflow-y: auto;
 }
 
 h1:focus {
