@@ -4,6 +4,8 @@
 
 .main-conatiner-layout ::deep .mud-drawer {
     border-inline-end: 1px solid var(--app-border);
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .page {
