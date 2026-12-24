@@ -11,7 +11,7 @@
 <PageTitle>Home</PageTitle>
 
 <MudText Typo="Typo.h4">
-    My Places
+    @PlacesTitle
 </MudText>
 
 
@@ -28,11 +28,11 @@ else
 
     <div class="location-menu-select">
         <MudStack>
-            <MudPaper Width="100%" class="location-menu-select2">
+            <MudPaper Width="100%" class="spot-filters">
                 <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                     <MudSelect T="string" Width="75%" Label="Location" @bind-Value="_selectedLocation" @bind-Value:after="FilterLocations">
                         <MudSelectItem Value="@("All Locations")">All Locations</MudSelectItem>
-                        @foreach(var location in Locations)
+                        @foreach(var location in LocationStore.Locations)
                         {
                             <MudSelectItem Value="@location">@location</MudSelectItem>
                         }
@@ -42,11 +42,11 @@ else
                         Add A New Spot
                     </MudButton>
                 </MudStack>
-                <MudButton StartIcon="@Icons.Material.Filled.Add" Color="Color.Primary" Size="Size.Small" Style="padding-left: 0; text-transform: none;" OnClick="AddALocationDialog">Add Location</MudButton>
+                <MudButton StartIcon="@Icons.Material.Filled.Add" Color="Color.Primary" Size="Size.Small" Class="add-location-button" OnClick="AddALocationDialog">Add Location</MudButton>
             </MudPaper>
 
             @* this is the list of all the places *@
-            <MudPaper Width="=100%" Class="all-the-places">
+            <MudPaper Width="100%" Class="all-the-places">
                 <div class="spots-scroll" role="region" aria-label="Spots list" tabindex="0">
                     <MudList T="String" Clickable="true">
                         @foreach (var spot in VisibleSpots)
@@ -101,7 +101,7 @@ else
                             <MudGrid Spacing="2">
                                 @if (draft is not null)
                                 {
-                                    <MudItem xs="20">
+                                    <MudItem xs="12">
                                         <MudTextField Label="Spot name" @bind-Value="draft.Name" />
                                     </MudItem>
                                 }
@@ -127,7 +127,7 @@ else
                                     @if (draft is not null)
                                     {
                                         <MudSelect T="string" Label="Location" @bind-Value="draft.Location">
-                                            @foreach (var location in Locations)
+                                            @foreach (var location in LocationStore.Locations)
                                             {
                                                 <MudSelectItem Value="@location">@location</MudSelectItem>
                                             }
@@ -257,7 +257,7 @@ else
                         <MudStack>
                             <MudTextField Label="Spot name" @bind-Value="_draftSpot.Name" Variant="Variant.Outlined" />
                             <MudSelect T="string" Label="Location" @bind-Value="_draftSpot.Location" Variant="Variant.Outlined">
-                                @foreach (var location in Locations)
+                                @foreach (var location in LocationStore.Locations)
                                 {
                                     <MudSelectItem Value="@location"/>
 

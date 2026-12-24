@@ -5,7 +5,8 @@ namespace SpotsToTry.Services
 {
     public class LocationService(HttpClient httpClient, string projectUrl, string publishableKey)
     {
-        private readonly List<string> _locations = [];
+        private static readonly string[] DefaultLocations = ["Denver Metro", "Colorado Springs"];
+        private readonly List<string> _locations = new List<string>(DefaultLocations);
         public IReadOnlyList<string> Locations => _locations;
 
         private string _accessToken;
@@ -81,6 +82,7 @@ namespace SpotsToTry.Services
         {
             _accessToken = null;
             _locations.Clear();
+            _locations.AddRange(DefaultLocations);
             Changed?.Invoke();
         }
 

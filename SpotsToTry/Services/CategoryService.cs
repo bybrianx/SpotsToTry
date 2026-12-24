@@ -7,7 +7,7 @@ namespace SpotsToTry.Services
     public class CategoryService(HttpClient httpClient, string projectUrl, string publishableKey)
     {
 
-        private readonly List<string> _categories = ["Restaurants", "Bar", "Outdoor Activities", "Coffee Shops", "Nightlife"];
+        private readonly List<string> _categories = ["Restaurants", "Bars", "Outdoor Activities", "Coffee Shops", "Nightlife", "Quick Bites"];
 
         public IReadOnlyList<string> Categories => _categories;
 
